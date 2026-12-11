@@ -25,6 +25,7 @@ cd pesquisa-satisfacao
 python -m venv venv
 source venv/bin/activate        # no Windows: venv\Scripts\activate
 pip install -r requirements.txt
+export SECRET_KEY=uma-chave-secreta   # no Windows: set SECRET_KEY=uma-chave-secreta
 python app.py
 ```
 
@@ -33,9 +34,9 @@ Acesse `http://127.0.0.1:5000/pesquisa_satisfacao`.
 ## Estrutura
 
 ```
-app.py              aplicação Flask (rotas, modelo e relatório)
-index.html          página da pesquisa
-requirements.txt    dependências
+app.py                              aplicação Flask (rotas, modelo e relatório)
+templates/pesquisa_satisfacao.html  página da pesquisa
+requirements.txt                    dependências
 ```
 
 ## Licença

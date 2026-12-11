@@ -1,9 +1,11 @@
-from flask import Flask, request, redirect, url_for, render_template, flash
+import os
+from datetime import datetime, timedelta
+
+from flask import Flask, request, redirect, url_for, render_template, flash, session
 from flask_sqlalchemy import SQLAlchemy
-from datetime import datetime
 
 app = Flask(__name__)
-app.config['SECRET_KEY'] = 'your_secret_key'
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'troque-esta-chave-em-producao')
 app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///feedback.db'  # Usando SQLite para simplicidade
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
@@ -159,4 +161,4 @@ def relatorio_pesquisa():
     )
 
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    app.run(debug=os.environ.get('FLASK_DEBUG') == '1', port=5000)
